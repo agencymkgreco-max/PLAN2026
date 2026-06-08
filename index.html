@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Estratégico 2026 — GRESANOVA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1B3D;
+  --navy2:#16265A;
+  --navy3:#1E3575;
+  --gold:#C9A84C;
+  --gold2:#E8C96A;
+  --gold3:#FFF5D9;
+  --white:#FAFAF8;
+  --muted:#8A9BB8;
+  --border:rgba(201,168,76,0.18);
+  --border2:rgba(201,168,76,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.6;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  padding:80px 60px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 40% at 10% 80%, rgba(30,53,117,0.5) 0%, transparent 60%);
+}
+.hero-line{
+  position:absolute;right:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  opacity:.3;
+}
+.hero-line2{
+  position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,0.2),transparent);
+}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:400;
+  margin-bottom:28px;
+  display:flex;align-items:center;gap:14px;
+  opacity:0;animation:fadeUp .7s .2s forwards;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,96px);
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-1px;
+  margin-bottom:32px;
+  opacity:0;animation:fadeUp .8s .35s forwards;
+}
+.hero-title em{color:var(--gold);font-style:italic;}
+.hero-title span{display:block;}
+.hero-sub{
+  font-size:16px;line-height:1.7;color:var(--muted);
+  max-width:520px;
+  margin-bottom:48px;
+  opacity:0;animation:fadeUp .8s .5s forwards;
+}
+.hero-cta{
+  display:flex;gap:16px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .65s forwards;
+}
+.btn-primary{
+  background:var(--gold);color:var(--navy);
+  padding:14px 32px;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;display:inline-block;
+  transition:background .2s,transform .15s;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-outline{
+  background:transparent;color:var(--gold);
+  padding:14px 32px;
+  border:1px solid var(--border2);cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;
+  letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;display:inline-block;
+  transition:border-color .2s,background .2s;
+}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.hero-stats{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:40px;
+  z-index:2;
+  opacity:0;animation:fadeLeft .8s .7s forwards;
+}
+.hero-stat{text-align:right;}
+.hero-stat .num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.hero-stat .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 60px;
+  background:rgba(14,27,61,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+  color:var(--white);letter-spacing:1px;
+}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold);}
+
+/* ── SECTION COMMON ── */
+section{padding:100px 60px;position:relative;z-index:1;}
+.section-label{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:400;
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:14px;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold);}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,58px);
+  font-weight:700;line-height:1.05;
+  margin-bottom:16px;
+}
+.section-title em{color:var(--gold);font-style:italic;}
+.section-sub{
+  font-size:15px;color:var(--muted);
+  max-width:540px;line-height:1.7;
+  margin-bottom:60px;
+}
+.divider{height:1px;background:linear-gradient(to right,var(--border),transparent);margin:0 60px;}
+
+/* ── OBJETIVO BIG ── */
+.objetivo{
+  background:linear-gradient(135deg,var(--navy2),var(--navy3));
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.objetivo-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.objetivo-left{}
+.objetivo-right{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.obj-card{
+  border:1px solid var(--border);
+  padding:28px 24px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .2s;
+}
+.obj-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.obj-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:100%;height:3px;
+  background:linear-gradient(to right,var(--gold),var(--gold2));
+}
+.obj-card .big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:44px;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:8px;
+}
+.obj-card .lbl{font-size:12px;color:var(--muted);letter-spacing:.5px;line-height:1.5;}
+
+/* ── FASES ── */
+.fases-section{background:var(--navy)}
+.fases-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  max-width:1200px;margin:0 auto;
+}
+.fase-card{
+  background:var(--navy);
+  padding:40px 32px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:background .3s;
+}
+.fase-card:hover{background:var(--navy2);}
+.fase-card.active{background:var(--navy2);}
+.fase-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:80px;font-weight:700;
+  color:rgba(201,168,76,0.08);
+  position:absolute;top:-10px;right:16px;
+  line-height:1;
+  transition:color .3s;
+}
+.fase-card:hover .fase-num,.fase-card.active .fase-num{color:rgba(201,168,76,0.15);}
+.fase-period{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.fase-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+  margin-bottom:10px;line-height:1.2;
+}
+.fase-range{
+  font-size:11px;letter-spacing:1px;
+  color:var(--muted);margin-bottom:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.fase-kpi{margin-bottom:8px;}
+.fase-kpi .k{font-size:11px;color:var(--muted);margin-bottom:2px;}
+.fase-kpi .v{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:600;color:var(--white);
+}
+.fase-tasks{margin-top:20px;}
+.fase-task{
+  display:flex;gap:8px;align-items:flex-start;
+  font-size:12px;color:var(--muted);
+  margin-bottom:8px;line-height:1.5;
+}
+.fase-task::before{content:'—';color:var(--gold);flex-shrink:0;margin-top:1px;}
+
+/* ── DEPARTAMENTOS ── */
+.deptos{background:var(--navy2);}
+.deptos-wrap{max-width:1200px;margin:0 auto;}
+.depto-tabs{
+  display:flex;gap:0;
+  border-bottom:1px solid var(--border);
+  margin-bottom:40px;
+  overflow-x:auto;
+}
+.depto-tab{
+  padding:14px 28px;
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:all .2s;
+}
+.depto-tab:hover{color:var(--white);}
+.depto-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.depto-content{display:none;}
+.depto-content.active{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.depto-left{}
+.depto-label{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;}
+.depto-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:700;margin-bottom:16px;line-height:1.1;
+}
+.depto-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:32px;}
+.depto-roles{display:flex;flex-direction:column;gap:12px;}
+.role-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;
+  border:1px solid var(--border);
+}
+.role-row:hover{border-color:var(--border2);background:rgba(201,168,76,0.03);}
+.role-name{font-size:13px;font-weight:400;color:var(--white);}
+.role-entregable{font-size:11px;color:var(--gold);letter-spacing:.5px;}
+.depto-right{}
+.kpi-list{display:flex;flex-direction:column;gap:16px;margin-bottom:32px;}
+.kpi-item{
+  display:flex;gap:16px;align-items:center;
+  padding:16px 20px;
+  border-left:2px solid var(--gold);
+  background:rgba(201,168,76,0.04);
+}
+.kpi-icon{font-size:20px;opacity:.7;}
+.kpi-text{}
+.kpi-text .t{font-size:13px;font-weight:400;color:var(--white);margin-bottom:2px;}
+.kpi-text .s{font-size:11px;color:var(--muted);}
+.tiempo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tiempo-item{
+  padding:14px 16px;
+  border:1px solid var(--border);
+}
+.tiempo-item .tarea{font-size:12px;color:var(--muted);margin-bottom:4px;}
+.tiempo-item .dur{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);}
+
+/* ── PROGRESO SEMANAL ── */
+.progreso-section{background:var(--navy)}
+.prog-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  max-width:1200px;margin:0 auto 40px;
+}
+.prog-counter{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.prog-meta{font-size:13px;color:var(--muted);margin-top:6px;}
+.prog-goal{text-align:right;}
+.prog-goal .g{font-size:16px;color:var(--muted);}
+.prog-goal .n{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--white);}
+
+.prog-bar-outer{
+  max-width:1200px;margin:0 auto 40px;
+  height:4px;background:rgba(201,168,76,0.12);
+}
+.prog-bar-inner{
+  height:100%;
+  background:linear-gradient(to right,var(--gold),var(--gold2));
+  transition:width .6s ease;
+}
+
+.semanas-grid{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  max-width:1200px;margin:0 auto 24px;
+}
+.semana-box{
+  aspect-ratio:1;
+  border:1px solid var(--border);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-size:9px;letter-spacing:.5px;
+  color:var(--muted);cursor:pointer;
+  transition:all .2s;
+  position:relative;
+}
+.semana-box:hover{border-color:var(--border2);background:rgba(201,168,76,0.05);}
+.semana-box.fase1{background:rgba(201,168,76,0.05);border-color:rgba(201,168,76,0.2);}
+.semana-box.fase2{background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.35);}
+.semana-box.fase3{background:rgba(201,168,76,0.2);border-color:rgba(201,168,76,0.5);}
+.semana-box.fase4{background:rgba(142,200,160,0.1);border-color:rgba(142,200,160,0.3);}
+.semana-box.done{background:var(--gold);border-color:var(--gold);}
+.semana-box.done .sw{color:var(--navy);font-weight:500;}
+.semana-box.done .sc{color:var(--navy);}
+.semana-box .sw{font-size:9px;color:inherit;text-align:center;}
+.semana-box .sc{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:600;
+  color:var(--white);
+}
+.semana-leyenda{
+  display:flex;gap:24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;
+}
+.ley-item{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);}
+.ley-dot{width:12px;height:12px;border:1px solid;}
+
+.controles-prog{
+  display:flex;align-items:center;gap:16px;
+  max-width:1200px;margin:32px auto 0;
+}
+.btn-add{
+  background:var(--gold);color:var(--navy);
+  border:none;padding:12px 28px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+  transition:background .2s;
+}
+.btn-add:hover{background:var(--gold2);}
+.btn-reset{
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border);padding:12px 20px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  transition:all .2s;
+}
+.btn-reset:hover{border-color:var(--border2);color:var(--white);}
+.prog-msg{font-size:13px;color:var(--gold);font-style:italic;}
+
+/* ── INGRESOS ── */
+.ingresos-section{background:var(--navy2);padding:100px 60px;}
+.ing-inner{max-width:1200px;margin:0 auto;}
+.ing-grid{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;}
+.ing-left{}
+.ing-total-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.ing-total{
+  font-family:'Cormorant Garamond',serif;
+  font-size:80px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.ing-total-sub{font-size:13px;color:var(--muted);margin-top:8px;}
+.ing-breakdown{margin-top:40px;display:flex;flex-direction:column;gap:16px;}
+.ing-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.ing-row .r-label{font-size:13px;color:var(--muted);}
+.ing-row .r-val{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--white);}
+.ing-bars{display:flex;flex-direction:column;gap:20px;}
+.ing-bar-item{}
+.ing-bar-meta{display:flex;justify-content:space-between;margin-bottom:8px;}
+.ing-bar-meta .fase-n{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.ing-bar-meta .ing-v{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);}
+.ing-bar-track{height:2px;background:rgba(201,168,76,0.12);position:relative;}
+.ing-bar-fill{height:100%;background:var(--gold);transition:width 1s .3s;}
+.ing-bar-clients{font-size:11px;color:var(--muted);margin-top:6px;}
+
+/* ── EQUIPO COMMITMENT ── */
+.commit-section{
+  background:var(--navy);
+  text-align:center;
+  padding:120px 60px;
+}
+.commit-inner{max-width:700px;margin:0 auto;}
+.commit-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,48px);
+  font-weight:400;
+  font-style:italic;
+  line-height:1.3;
+  color:var(--white);
+  margin-bottom:32px;
+}
+.commit-quote em{color:var(--gold);font-style:normal;}
+.commit-sub{font-size:14px;color:var(--muted);line-height:1.7;}
+.commit-line{
+  width:60px;height:1px;background:var(--gold);
+  margin:32px auto;
+}
+.commit-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--gold);letter-spacing:2px;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);
+  border-top:1px solid var(--border);
+  padding:32px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--gold);font-weight:700;
+}
+.footer-meta{font-size:11px;color:var(--muted);letter-spacing:1px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── TOOLTIP ── */
+#tt{
+  position:fixed;
+  background:var(--navy2);
+  border:1px solid var(--border2);
+  padding:10px 16px;
+  font-size:12px;
+  color:var(--white);
+  pointer-events:none;
+  display:none;
+  z-index:200;
+  line-height:1.6;
+  max-width:180px;
+}
+
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .hero{padding:100px 24px 60px}
+  .hero-stats{display:none}
+  section{padding:60px 24px}
+  .fases-grid{grid-template-columns:1fr 1fr}
+  .objetivo-inner,.depto-content.active,.ing-grid{grid-template-columns:1fr}
+  .semanas-grid{grid-template-columns:repeat(5,1fr)}
+  footer{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="tt"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">GRESA<span>NOVA</span></div>
+  <div class="nav-links">
+    <a href="#objetivo">Objetivo</a>
+    <a href="#fases">Plan</a>
+    <a href="#departamentos">Equipo</a>
+    <a href="#progreso">Progreso</a>
+    <a href="#ingresos">Ingresos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Plan Estratégico 2026</div>
+    <h1 class="hero-title">
+      <span>Hacia los</span>
+      <em>50 Clientes</em>
+    </h1>
+    <p class="hero-sub">Nuestro mapa de crecimiento para el segundo semestre. Cada departamento, cada rol, cada semana cuenta. Esto es lo que construimos juntos.</p>
+    <div class="hero-cta">
+      <a href="#fases" class="btn-primary">Ver el plan</a>
+      <a href="#progreso" class="btn-outline">Progreso actual</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">50</div>
+      <div class="lbl">Meta de clientes</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">29</div>
+      <div class="lbl">Semanas</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">4</div>
+      <div class="lbl">Departamentos</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- OBJETIVO -->
+<section class="objetivo" id="objetivo">
+  <div class="objetivo-inner">
+    <div class="objetivo-left reveal">
+      <div class="section-label">Nuestra meta</div>
+      <h2 class="section-title">Un objetivo <em>claro</em> para todo el equipo</h2>
+      <p class="section-sub">50 clientes activos antes del 31 de diciembre de 2026. No es solo una cifra: es el motor que alinea a cada departamento y da sentido a cada entregable.</p>
+      <a href="#fases" class="btn-primary">Ver cómo lo logramos</a>
+    </div>
+    <div class="objetivo-right reveal">
+      <div class="obj-card">
+        <div class="big">50</div>
+        <div class="lbl">Clientes activos<br>meta final del año</div>
+      </div>
+      <div class="obj-card">
+        <div class="big">3</div>
+        <div class="lbl">Cierres por semana<br>ritmo sostenible</div>
+      </div>
+      <div class="obj-card">
+        <div class="big">$1,500</div>
+        <div class="lbl">Por cliente<br>precio único y claro</div>
+      </div>
+      <div class="obj-card">
+        <div class="big">4</div>
+        <div class="lbl">Departamentos<br>en sincronía</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FASES -->
+<section class="fases-section" id="fases">
+  <div style="max-width:1200px;margin:0 auto 48px;">
+    <div class="section-label reveal">Hoja de ruta</div>
+    <h2 class="section-title reveal">Las <em>4 fases</em> del plan</h2>
+    <p class="section-sub reveal">Crecimiento controlado, sin saturar al equipo. Cada fase tiene metas específicas, ritmo propio y responsabilidades claras por departamento.</p>
+  </div>
+  <div class="fases-grid reveal" id="fases-grid">
+
+    <div class="fase-card active" data-fase="0">
+      <div class="fase-num">1</div>
+      <div class="fase-period">Jun 7 — Jun 28</div>
+      <div class="fase-title">Arranque y Consolidación</div>
+      <div class="fase-range">Semanas 1 – 3</div>
+      <div class="fase-kpi">
+        <div class="k">Clientes</div>
+        <div class="v">2 → 10</div>
+      </div>
+      <div class="fase-kpi">
+        <div class="k">Ritmo</div>
+        <div class="v">2–3 / sem</div>
+      </div>
+      <div class="fase-tasks">
+        <div class="fase-task">Cerrar bien a los 2 clientes actuales como vitrina</div>
+        <div class="fase-task">Prospectar 5+ leads semanales por parte de Ventas</div>
+        <div class="fase-task">Estandarizar el proceso de análisis y brief</div>
+        <div class="fase-task">Crear plantillas de contenido por industria</div>
+        <div class="fase-task">Definir checklist de onboarding del cliente</div>
+      </div>
+    </div>
+
+    <div class="fase-card" data-fase="1">
+      <div class="fase-num">2</div>
+      <div class="fase-period">Jun 29 — Ago 16</div>
+      <div class="fase-title">Aceleración</div>
+      <div class="fase-range">Semanas 4 – 11</div>
+      <div class="fase-kpi">
+        <div class="k">Clientes</div>
+        <div class="v">10 → 35</div>
+      </div>
+      <div class="fase-kpi">
+        <div class="k">Ritmo</div>
+        <div class="v">3 / sem</div>
+      </div>
+      <div class="fase-tasks">
+        <div class="fase-task">3 cierres por semana de forma constante</div>
+        <div class="fase-task">Estética Visual produce contenido con 1 semana de adelanto</div>
+        <div class="fase-task">Análisis entrega briefs en menos de 7 días</div>
+        <div class="fase-task">Desarrollo activa las primeras soluciones tecnológicas</div>
+        <div class="fase-task">Dashboard de KPIs activo para monitorear avance</div>
+      </div>
+    </div>
+
+    <div class="fase-card" data-fase="2">
+      <div class="fase-num">3</div>
+      <div class="fase-period">Ago 17 — Nov 29</div>
+      <div class="fase-title">Sprint Final</div>
+      <div class="fase-range">Semanas 12 – 25</div>
+      <div class="fase-kpi">
+        <div class="k">Clientes</div>
+        <div class="v">35 → 50</div>
+      </div>
+      <div class="fase-kpi">
+        <div class="k">Ritmo</div>
+        <div class="v">1–2 / sem</div>
+      </div>
+      <div class="fase-tasks">
+        <div class="fase-task">Consolidar la cartera: calidad sobre cantidad</div>
+        <div class="fase-task">Retención: cada cliente activo = ingreso recurrente</div>
+        <div class="fase-task">Casos de éxito de fases 1 y 2 como herramienta de venta</div>
+        <div class="fase-task">Mejora continua de todos los procesos internos</div>
+        <div class="fase-task">Preparar el modelo para 2027</div>
+      </div>
+    </div>
+
+    <div class="fase-card" data-fase="3">
+      <div class="fase-num">4</div>
+      <div class="fase-period">Nov 30 — Dic 31</div>
+      <div class="fase-title">Cierre de Año</div>
+      <div class="fase-range">Semanas 26 – 29</div>
+      <div class="fase-kpi">
+        <div class="k">Clientes</div>
+        <div class="v">50 ✓</div>
+      </div>
+      <div class="fase-kpi">
+        <div class="k">Modo</div>
+        <div class="v">Celebración</div>
+      </div>
+      <div class="fase-tasks">
+        <div class="fase-task">Revisión de KPIs con todo el equipo</div>
+        <div class="fase-task">Entrega de resultados completos a los 50 clientes</div>
+        <div class="fase-task">Reconocimiento al equipo de alto desempeño</div>
+        <div class="fase-task">Planificación estratégica 2027</div>
+        <div class="fase-task">Comisiones de cierre para el equipo de ventas</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEPARTAMENTOS -->
+<section class="deptos" id="departamentos">
+  <div class="deptos-wrap">
+    <div class="section-label reveal">El equipo</div>
+    <h2 class="section-title reveal">Cada <em>departamento</em> en el plan</h2>
+    <p class="section-sub reveal">Cuatro áreas alineadas a un mismo objetivo. Roles claros, entregables medibles, tiempos definidos.</p>
+
+    <div class="depto-tabs reveal">
+      <div class="depto-tab active" data-tab="0">01 · Ventas</div>
+      <div class="depto-tab" data-tab="1">02 · Análisis</div>
+      <div class="depto-tab" data-tab="2">03 · Estética Visual</div>
+      <div class="depto-tab" data-tab="3">04 · Desarrollo</div>
+    </div>
+
+    <!-- VENTAS -->
+    <div class="depto-content active" id="tab-0">
+      <div class="depto-left">
+        <div class="depto-label">Departamento 01</div>
+        <div class="depto-title">Ventas</div>
+        <p class="depto-desc">Motor del crecimiento. El equipo de ventas es el primer contacto con el cliente: analiza su perfil, presenta la solución correcta y mantiene seguimiento hasta cerrar. Sin ventas, no hay misión.</p>
+        <div class="depto-roles">
+          <div class="role-row">
+            <span class="role-name">Ejecutivo de Ventas</span>
+            <span class="role-entregable">Contrato firmado · Propuesta enviada</span>
+          </div>
+        </div>
+      </div>
+      <div class="depto-right">
+        <div class="kpi-list">
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Tasa de conversión</div><div class="s">% de cotizaciones que se convierten en contrato</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Ciclo de venta</div><div class="s">Tiempo promedio desde primer contacto hasta cierre</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Satisfacción en presentación</div><div class="s">Retroalimentación del prospecto tras la demo</div></div></div>
+        </div>
+        <div class="tiempo-grid">
+          <div class="tiempo-item"><div class="tarea">Contacto → Presentación</div><div class="dur">3–5 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Presentación → Cotización</div><div class="dur">2–3 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Seguimiento máximo</div><div class="dur">15–20 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Meta semanal</div><div class="dur">3 cierres</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANÁLISIS -->
+    <div class="depto-content" id="tab-1">
+      <div class="depto-left">
+        <div class="depto-label">Departamento 02</div>
+        <div class="depto-title">Análisis &<br>Mercadotecnia</div>
+        <p class="depto-desc">La inteligencia del equipo. Transforma datos del mercado en estrategias concretas. Sin un buen análisis, Estética y Desarrollo trabajan a ciegas. El brief que genera este departamento es el corazón del proyecto.</p>
+        <div class="depto-roles">
+          <div class="role-row"><span class="role-name">Especialista en Análisis</span><span class="role-entregable">Reporte · Fotos · Datos</span></div>
+          <div class="role-row"><span class="role-name">Estratega de Mercadotecnia</span><span class="role-entregable">Brief estratégico · Plan de acción</span></div>
+        </div>
+      </div>
+      <div class="depto-right">
+        <div class="kpi-list">
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Reporte entregado a tiempo</div><div class="s">Dentro de los 10 días posteriores al cierre</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Información accionable</div><div class="s">Brief claro y aceptado por Estética y Desarrollo</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Aprobación del cliente</div><div class="s">Confirmación de estrategia antes de ejecutar</div></div></div>
+        </div>
+        <div class="tiempo-grid">
+          <div class="tiempo-item"><div class="tarea">Recopilación de información</div><div class="dur">5–7 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Análisis y diagrama</div><div class="dur">3–4 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Brief y propuestas</div><div class="dur">2–3 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Total por cliente</div><div class="dur">~2 semanas</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTÉTICA -->
+    <div class="depto-content" id="tab-2">
+      <div class="depto-left">
+        <div class="depto-label">Departamento 03</div>
+        <div class="depto-title">Estética<br>Visual</div>
+        <p class="depto-desc">La voz visual del cliente. Diseña, graba, edita y distribuye el contenido que pone a los negocios de nuestros clientes frente a su audiencia. Es el departamento que más escala con más clientes.</p>
+        <div class="depto-roles">
+          <div class="role-row"><span class="role-name">Diseñador Gráfico</span><span class="role-entregable">Lotes semanales · Gráficas</span></div>
+          <div class="role-row"><span class="role-name">Videógrafo / Editor</span><span class="role-entregable">Videos editados · Lotes</span></div>
+          <div class="role-row"><span class="role-name">Especialista en Visibilidad</span><span class="role-entregable">Cronograma · Reportes SEO</span></div>
+        </div>
+      </div>
+      <div class="depto-right">
+        <div class="kpi-list">
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Contenido publicado en cronograma</div><div class="s">Lotes listos con 1 semana de adelanto mínimo</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Engagement creciente</div><div class="s">Likes, comentarios y shares mes a mes</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Posicionamiento en Google Maps</div><div class="s">Aumento de visitas y reseñas de los clientes</div></div></div>
+        </div>
+        <div class="tiempo-grid">
+          <div class="tiempo-item"><div class="tarea">Lote 5–7 publicaciones</div><div class="dur">5–7 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Grabación + edición</div><div class="dur">3–5 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Config. Google Maps</div><div class="dur">1–2 días</div></div>
+          <div class="tiempo-item"><div class="tarea">Plataformas</div><div class="dur">FB · IG · TikTok</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESARROLLO -->
+    <div class="depto-content" id="tab-3">
+      <div class="depto-left">
+        <div class="depto-label">Departamento 04</div>
+        <div class="depto-title">Desarrollo<br>de Software</div>
+        <p class="depto-desc">La ventaja competitiva. Mientras la mayoría solo ofrece contenido, nosotros podemos entregarles a los clientes tecnología real: sitios web, sistemas de gestión, chatbots con IA. Es nuestro mayor diferenciador.</p>
+        <div class="depto-roles">
+          <div class="role-row"><span class="role-name">Desarrollador Full Stack</span><span class="role-entregable">Código · Documentación técnica</span></div>
+          <div class="role-row"><span class="role-name">Especialista en IA / ML</span><span class="role-entregable">Modelos · Integración</span></div>
+          <div class="role-row"><span class="role-name">QA / Tester</span><span class="role-entregable">Reporte de bugs · Validación</span></div>
+        </div>
+      </div>
+      <div class="depto-right">
+        <div class="kpi-list">
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Entrega a tiempo</div><div class="s">Sin retrasos respecto a especificaciones acordadas</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Cero bugs críticos en producción</div><div class="s">QA completo antes de cada despliegue</div></div></div>
+          <div class="kpi-item"><div class="kpi-icon">◎</div><div class="kpi-text"><div class="t">Satisfacción del cliente</div><div class="s">Capacitación entregada y documentación completa</div></div></div>
+        </div>
+        <div class="tiempo-grid">
+          <div class="tiempo-item"><div class="tarea">Página web básica</div><div class="dur">2–4 sem</div></div>
+          <div class="tiempo-item"><div class="tarea">Sistema de gestión</div><div class="dur">6–12 sem</div></div>
+          <div class="tiempo-item"><div class="tarea">App móvil</div><div class="dur">8–16 sem</div></div>
+          <div class="tiempo-item"><div class="tarea">Solución con IA</div><div class="dur">4–10 sem</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROGRESO -->
+<section class="progreso-section" id="progreso">
+  <div class="prog-header reveal">
+    <div>
+      <div class="prog-counter" id="count-num">2</div>
+      <div class="prog-meta" id="count-pct">clientes activos · 4% de la meta</div>
+    </div>
+    <div class="prog-goal">
+      <div class="g">Meta: 31 dic 2026</div>
+      <div class="n">50 clientes</div>
+    </div>
+  </div>
+  <div class="prog-bar-outer">
+    <div class="prog-bar-inner" id="prog-bar" style="width:4%"></div>
+  </div>
+
+  <div class="semanas-grid reveal" id="semanas-grid"></div>
+
+  <div class="semana-leyenda reveal">
+    <div class="ley-item"><div class="ley-dot" style="background:rgba(201,168,76,0.05);border-color:rgba(201,168,76,0.2)"></div>Fase 1: Arranque</div>
+    <div class="ley-item"><div class="ley-dot" style="background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.35)"></div>Fase 2: Aceleración</div>
+    <div class="ley-item"><div class="ley-dot" style="background:rgba(201,168,76,0.2);border-color:rgba(201,168,76,0.5)"></div>Fase 3: Sprint final</div>
+    <div class="ley-item"><div class="ley-dot" style="background:rgba(142,200,160,0.1);border-color:rgba(142,200,160,0.3)"></div>Fase 4: Cierre de año</div>
+    <div class="ley-item"><div class="ley-dot" style="background:var(--gold);border-color:var(--gold)"></div>Semana completada</div>
+  </div>
+
+  <div class="controles-prog reveal">
+    <button class="btn-add" onclick="addCliente()">+ Registrar cliente</button>
+    <button class="btn-reset" onclick="resetClientes()">Reiniciar</button>
+    <span class="prog-msg" id="prog-msg"></span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INGRESOS -->
+<section class="ingresos-section" id="ingresos">
+  <div class="ing-inner">
+    <div class="section-label reveal">Proyección financiera</div>
+    <h2 class="section-title reveal">Lo que <em>construimos</em></h2>
+    <p class="section-sub reveal">Cada cliente activo es ingreso real para la empresa. Aquí está la proyección por fase, basada en el precio único de $1,500 por cliente.</p>
+    <div class="ing-grid reveal">
+      <div class="ing-left">
+        <div class="ing-total-label">Ingreso total proyectado</div>
+        <div class="ing-total">$75,000</div>
+        <div class="ing-total-sub">Con 50 clientes · precio $1,500 c/u</div>
+        <div class="ing-breakdown">
+          <div class="ing-row"><span class="r-label">Precio por cliente</span><span class="r-val">$1,500</span></div>
+          <div class="ing-row"><span class="r-label">Clientes actuales</span><span class="r-val">2</span></div>
+          <div class="ing-row"><span class="r-label">Meta semestral</span><span class="r-val">50</span></div>
+          <div class="ing-row"><span class="r-label">Ingreso actual</span><span class="r-val">$3,000</span></div>
+        </div>
+      </div>
+      <div class="ing-bars">
+        <div class="ing-bar-item">
+          <div class="ing-bar-meta"><span class="fase-n">Fase 1 · Jun</span><span class="ing-v">$15,000</span></div>
+          <div class="ing-bar-track"><div class="ing-bar-fill" style="width:20%"></div></div>
+          <div class="ing-bar-clients">10 clientes alcanzados</div>
+        </div>
+        <div class="ing-bar-item">
+          <div class="ing-bar-meta"><span class="fase-n">Fase 2 · Jul–Ago</span><span class="ing-v">$52,500</span></div>
+          <div class="ing-bar-track"><div class="ing-bar-fill" style="width:70%"></div></div>
+          <div class="ing-bar-clients">35 clientes acumulados</div>
+        </div>
+        <div class="ing-bar-item">
+          <div class="ing-bar-meta"><span class="fase-n">Fase 3 · Sep–Nov</span><span class="ing-v">$75,000</span></div>
+          <div class="ing-bar-track"><div class="ing-bar-fill" style="width:100%"></div></div>
+          <div class="ing-bar-clients">50 clientes · meta completada</div>
+        </div>
+        <div class="ing-bar-item">
+          <div class="ing-bar-meta"><span class="fase-n">Comisiones equipo</span><span class="ing-v">$15,000</span></div>
+          <div class="ing-bar-track"><div class="ing-bar-fill" style="width:20%;background:rgba(142,200,160,0.6)"></div></div>
+          <div class="ing-bar-clients">50 × $300 por ejecutivo activo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMIT -->
+<section class="commit-section">
+  <div class="commit-inner reveal">
+    <p class="commit-quote">"Cada cliente que cerramos no es solo un número. Es una empresa que crece <em>gracias a nosotros</em>."</p>
+    <div class="commit-line"></div>
+    <p class="commit-sub">Este plan existe porque creemos que el equipo correcto, con procesos claros y metas compartidas, puede lograr lo extraordinario. Nos vemos en los 50.</p>
+    <div class="commit-brand" style="margin-top:32px;">GRESANOVA · 2026</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">GRESANOVA</div>
+  <div class="footer-meta">Plan Estratégico 2026 · Confidencial del equipo</div>
+</footer>
+
+<script>
+// ── TABS ──
+document.querySelectorAll('.depto-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const i=tab.dataset.tab;
+    document.querySelectorAll('.depto-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.depto-content').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+i).classList.add('active');
+  });
+});
+
+// ── FASES CLICK ──
+document.querySelectorAll('.fase-card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.fase-card').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+  });
+});
+
+// ── SEMANAS GRID ──
+const weekData=[
+  ...Array(3).fill({fase:'fase1',cpm:2}),
+  ...Array(8).fill({fase:'fase2',cpm:3}),
+  ...Array(14).fill({fase:'fase3',cpm:2}),
+  ...Array(4).fill({fase:'fase4',cpm:1})
+];
+let cumClients=[2];
+weekData.forEach((w,i)=>{
+  cumClients.push(cumClients[i]+w.cpm);
+});
+function buildGrid(){
+  const g=document.getElementById('semanas-grid');
+  g.innerHTML='';
+  weekData.forEach((w,i)=>{
+    const el=document.createElement('div');
+    el.className='semana-box '+w.fase;
+    if(clientCount>=(cumClients[i+1]))el.classList.add('done');
+    el.innerHTML=`<div class="sw">S${i+1}</div><div class="sc">${cumClients[i+1]}</div>`;
+    el.addEventListener('mouseenter',ev=>{
+      const tt=document.getElementById('tt');
+      tt.style.display='block';
+      tt.innerHTML=`<strong>Semana ${i+1}</strong><br>+${w.cpm} cierre${w.cpm>1?'s':''}<br>Total: ${cumClients[i+1]} clientes`;
+      moveTT(ev);
+    });
+    el.addEventListener('mousemove',moveTT);
+    el.addEventListener('mouseleave',()=>{document.getElementById('tt').style.display='none';});
+    g.appendChild(el);
+  });
+}
+function moveTT(e){
+  const tt=document.getElementById('tt');
+  tt.style.left=(e.clientX+14)+'px';
+  tt.style.top=(e.clientY-50)+'px';
+}
+
+// ── COUNTER ──
+let clientCount=2;
+function updateCount(){
+  document.getElementById('count-num').textContent=clientCount;
+  const pct=Math.round((clientCount/50)*100);
+  document.getElementById('count-pct').textContent=`clientes activos · ${pct}% de la meta`;
+  document.getElementById('prog-bar').style.width=pct+'%';
+  const msg=document.getElementById('prog-msg');
+  if(clientCount>=50){msg.textContent='🏆 ¡Meta alcanzada!';}
+  else if(clientCount>=35){msg.textContent='En la recta final, ¡casi llegamos!';}
+  else if(clientCount>=10){msg.textContent='Fase 2 en marcha — acelerando.';}
+  else{msg.textContent='';}
+  buildGrid();
+}
+function addCliente(){
+  if(clientCount<50){clientCount++;updateCount();}
+}
+function resetClientes(){clientCount=2;updateCount();}
+updateCount();
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
